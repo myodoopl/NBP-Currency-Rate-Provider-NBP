@@ -25,20 +25,20 @@
     </div>
     <div class="col-md-6" style="padding: 8px">
       <div style="border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin: 4px">
-        <h5 style="color: #00695c; font-weight: 600">Average rates from tables A and B</h5>
-        <p style="margin-bottom: 0">Table A (35 currencies) is published on working days, table B (113 currencies) once a week, on Wednesday.</p>
-      </div>
-    </div>
-    <div class="col-md-6" style="padding: 8px">
-      <div style="border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin: 4px">
-        <h5 style="color: #00695c; font-weight: 600">Any period</h5>
-        <p style="margin-bottom: 0">Rates can be downloaded for a date range, for example to fill in past rates. Longer ranges are split into requests of up to 93 days, the NBP API limit.</p>
+        <h5 style="color: #00695c; font-weight: 600">Average rates of table A</h5>
+        <p style="margin-bottom: 0">Downloads the average rates of NBP table A (35 currencies), published on working days.</p>
       </div>
     </div>
     <div class="col-md-6" style="padding: 8px">
       <div style="border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin: 4px">
         <h5 style="color: #00695c; font-weight: 600">Rates in Odoo format</h5>
         <p style="margin-bottom: 0">With PLN as the company currency, NBP rates (PLN for one unit of a currency) are converted to the rate Odoo expects.</p>
+      </div>
+    </div>
+    <div class="col-md-6" style="padding: 8px">
+      <div style="border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin: 4px">
+        <h5 style="color: #00695c; font-weight: 600">Rate date</h5>
+        <p style="margin-bottom: 0">Each rate is saved with the date of its NBP table (the effective date of the table).</p>
       </div>
     </div>
   </div>
@@ -51,16 +51,16 @@
       <li>Install <em>Currency Rate Update</em> (OCA) and this module.</li>
       <li>Go to <em>Invoicing &gt; Configuration &gt; Currency Rates Providers</em> and create a provider.</li>
       <li>Select <strong>National Bank of Poland</strong> as the service and choose the currencies to update.</li>
-      <li>Save. Rates are updated on schedule; you can also update them for a chosen period.</li>
+      <li>Save. Rates are updated on schedule or on demand.</li>
     </ol>
   </div></div>
 </section>
 
 <section class="container">
-  <h3 class="text-center" style="color: #00695c; margin-top: 48px; margin-bottom: 16px">Supported currencies (148)</h3>
+  <h3 class="text-center" style="color: #00695c; margin-top: 48px; margin-bottom: 16px">Currencies (35)</h3>
   <div class="row"><div class="col-lg-10 offset-lg-1">
     <p><strong>Table A, working days:</strong> THB, USD, AUD, HKD, CAD, NZD, SGD, EUR, HUF, CHF, GBP, UAH, JPY, CZK, DKK, ISK, NOK, SEK, HRK, RON, BGN, TRY, ILS, CLP, PHP, MXN, ZAR, BRL, MYR, RUB, IDR, INR, KRW, CNY, XDR</p>
-    <p><strong>Table B, Wednesdays:</strong> AFN, MGA, PAB, ETB, VES, BOB, CRC, SVC, NIO, GMD, MKD, DZD, BHD, IQD, JOD, KWD, LYD, RSD, TND, MAD, AED, STN, BSD, BBD, BZD, BND, FJD, GYD, JMD, LRD, NAD, SRD, TTD, XCD, SBD, ZWL, VND, AMD, CVE, AWG, BIF, XOF, XAF, XPF, DJF, GNF, KMF, CDF, RWF, EGP, GIP, LBP, SSP, SDG, SYP, GHS, HTG, PYG, ANG, PGK, LAK, MWK, ZMW, GEL, MDL, ALL, HNL, SLL, SZL, LSL, AZN, MZN, NGN, ERN, TWD, TMT, MRU, TOP, MOP, ARS, DOP, COP, CUP, UYU, BWP, GTQ, IRR, YER, QAR, OMR, SAR, KHR, BYN, LKR, MVR, MUR, NPR, PKR, SCR, PEN, KGS, TJS, UZS, KES, SOS, TZS, UGX, BDT, WST, KZT, MNT, VUV, BAM</p>
+    <p>Currencies of table B can be selected on the provider, but this version does not download their rates.</p>
     <p style="color: #6c757d">NBP decides which currencies it publishes. A currency it no longer publishes (for example HRK since Croatia adopted the euro) gets no new rates.</p>
   </div></div>
 </section>
@@ -70,7 +70,7 @@
   <div class="row"><div class="col-lg-8 offset-lg-2">
     <ul>
       <li>OCA module <em>currency_rate_update</em> (repository OCA/currency, branch 12.0).</li>
-      <li>PLN as the company currency.</li>
+      <li>PLN as the company currency. With another company currency the rates are not converted.</li>
       <li><strong>External service:</strong> the server downloads rates from the public NBP API
         (api.nbp.pl). Requests contain only the rate table and the dates; no data from your database
         is sent.</li>
